@@ -1,6 +1,6 @@
 [Unit]
 Description=Awww Wayland Wallpaper Daemon - %I
-After=graphical-session.target
+After=niri.service
 
 [Service]
 ExecStart=/usr/bin/awww-daemon --namespace %i

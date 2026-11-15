@@ -1,35 +1,57 @@
 local wezterm = require('wezterm')
 
 -- Wezterm Configuration
-local theme = require('lua/rose-pine').main
+-- local theme = require('lua/rose-pine').main
 local config = wezterm.config_builder()
 
+-- local dark = 'Ibm3270 (Gogh)'
+-- local dark = 'Modus-Vivendi'
+local dark = 'tokyonight_night'
+-- local light = 'Rosé Pine Dawn (base16)'
+local light = 'rose-pine-dawn'
+
+function get_appearance()
+    if wezterm.gui then
+        return wezterm.gui.get_appearance()
+    end
+    return 'Dark'
+end
+
+function scheme_for_appearance(appearance)
+    if appearance:find 'Dark' then
+        return dark
+    else
+        return light
+    end
+end
+
+function transparency_when_dark(appearance, opacity)
+    if appearance:find 'Dark' and opacity < 1.0  then
+        config.colors = {  background  = '#000000', }
+        return opacity
+    else
+        return 1.0
+    end
+end
+
+config.term = "wezterm"
 config.font = wezterm.font_with_fallback {
-    { family = "Aporetic Sans Mono", weight = 'Light' },
+    { family = "Terminus (TTF)", weight = 'Medium' },
     { family = "JetBrains Mono", weight = 'Medium' },
+    { family = "Roboto Mono" , weight = 'Medium' },
+    { family = "Aporetic Sans Mono" },
     "Symbols Nerd Font",
     "Noto Color Emoji",
 }
 
-local colors = theme.colors()
-
-config.font_size = 15.0
+config.font_size = 17.0
 config.line_height = 1.0
 config.enable_wayland = true
 config.front_end = "WebGpu"
-config.colors = colors
--- config.color_scheme = 'Modus-Vivendi'
--- config.color_scheme = 'iTerm2 Tango Dark'
--- config.color_scheme = 'Catppuccin Mocha'
--- config.color_scheme = 'Black Metal (Bathory) (base16)'
--- config.color_scheme = 'Modus-Vivendi-Tinted'
--- config.color_scheme = 'Modus Vivendi Tinted (Gogh)'
--- config.color_scheme = 'DWM rob (terminal.sexy)'
--- config.color_scheme = 'Ef-Dark'
--- config.color_scheme = 'Ibm3270 (Gogh)'
+config.color_scheme = scheme_for_appearance(get_appearance())
 config.tab_bar_at_bottom = false
 config.use_fancy_tab_bar = false
-config.window_background_opacity = 1.0
+config.window_background_opacity = transparency_when_dark(get_appearance(), 0.85)
 config.default_cursor_style = 'BlinkingBar'
 config.animation_fps = 100
 config.cursor_blink_ease_in = 'Constant'
@@ -49,21 +71,17 @@ config.window_padding = {
 
 config.keys = {
     { key = 'l', mods = 'ALT', action = wezterm.action.ShowLauncher },
-    { key = '9', mods = 'ALT', action = wezterm.action.ShowLauncherArgs { flags = 'FUZZY|TABS|WORKSPACES'} },
+    { key = '9', mods = 'ALT',
+      action = wezterm.action.ShowLauncherArgs { flags = 'FUZZY|TABS|WORKSPACES'} },
 }
-
--- if config.window_background_opacity > 0 then
---     colors.background = '#000000'
--- end
 
 wezterm.on('update-right-status', function(window)
     local date = wezterm.strftime '%Y-%m-%d %H:%M:%S'
 
-    -- Make it italic and underlined
     window:set_right_status(wezterm.format {
         { Attribute = { Italic = true } },
-        { Attribute = { Intensity = "Normal" } },
-        -- { Foreground = { Color = "#ffffff"} },
+        -- { Attribute = { Intensity = "Normal" } },
+        { Foreground = { Color = "white"} },
         { Text = date .. " " },
     })
 end)

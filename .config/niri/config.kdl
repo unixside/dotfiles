@@ -93,7 +93,7 @@ output "HDMI-A-1" {
         shadow {
             on
             softness 50
-            spread 15
+            spread 5
             offset x=0 y=5
             // draw-behind-window true
             color "#000000dd"
@@ -104,13 +104,14 @@ output "HDMI-A-1" {
 output "DP-1" {
     mode "1920x1080@60.000"
     scale 1
-    position x=1440 y=0
+    position x=2560 y=0
+    //t ransform "270"
 
     layout {
-        gaps 15
+        gaps 12
         center-focused-column "never"
         always-center-single-column
-        default-column-width { proportion 0.6667; }
+        default-column-width { proportion 1.0; }
 
         focus-ring {
             off            
@@ -126,10 +127,10 @@ output "DP-1" {
         shadow {
             on
             softness 50
-            spread 10
+            spread 5
             offset x=0 y=5
             // draw-behind-window true
-            color "#000000"
+            color "#000000dd"
         }
     }
 }
@@ -140,6 +141,7 @@ output "DP-1" {
 spawn-sh-at-startup "dbus-update-activation-environment --all"
 spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
+// spawn-at-startup "waybar"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -183,9 +185,9 @@ animations {
 blur {
     // off
     passes 2
-    offset 1.5
-    noise 0.0
-    saturation 2
+    offset 3
+    noise 0.02
+    saturation 1
 }
 
 window-rule {
@@ -216,10 +218,6 @@ layer-rule {
     }
 
     geometry-corner-radius 15
-}
-
-layer-rule {
-    match namespace="^notifications$"    
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -254,18 +252,15 @@ window-rule {
     match app-id=r#"com.mitchellh.ghostty"#
     background-effect {
         blur true
-        noise 0.05
-        saturation 1
+        xray false
     }
-    draw-border-with-background false
 }
 
 window-rule {
     match app-id=r#"emacs"#
     background-effect {
         blur true
-        noise 0.005
-        saturation 2
+        xray false
     }    
 }
 
@@ -280,11 +275,10 @@ window-rule {
 }
 
 layer-rule {
-    match namespace="waybar"
+    match namespace="^waybar$"
     background-effect {
         blur true
-        noise 0.05
-        saturation 1
+        xray false
     }
 
     shadow {
@@ -300,6 +294,12 @@ layer-rule {
 
         // You can also change the shadow color and opacity.
         color "#05050595"
+    }
+
+    geometry-corner-radius 12
+    
+    popups {
+        geometry-corner-radius 15
     }
 }
 
@@ -326,8 +326,8 @@ binds {
     Mod+Shift+B hotkey-overlay-title="Reload Waybar Configuration" { spawn-sh "killall -SIGUSR2 waybar"; }
 
     Mod+Shift+W { spawn-sh "sxiv -t $(xdg-user-dir PICTURES)/Wallpapers/*" ;}
-
     Mod+Shift+V { spawn-sh "cliphist list | rofi -dmenu | cliphist decode | wl-copy" ;}
+    Mod+Shift+T { spawn-sh "/home/lean/.local/bin/toggleThemeVariant"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
@@ -591,22 +591,25 @@ layer-rule {
 }
 
 layer-rule {
-    match namespace="gtk4-layer-shell"
+    match namespace="notifications"
+    geometry-corner-radius 15
+
     shadow {
         on
+    }
+
+    background-effect {
+        blur true
+        xray false
     }
 }
 
 gestures {
         hot-corners {
                 off
-        }
+    }    
 }
 
 recent-windows {
     off
 }
-
-
-
-

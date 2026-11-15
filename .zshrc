@@ -71,10 +71,10 @@ alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles.git/ --work-tree=$HOME '
 autoload -U colors && colors
 
 # Prompt
-PROMPT=$'%F{red}%B[%F{yellow}%{\e[3m%}%n%F{green}@%F{blue}%m%{\e[0m%}%F{red}]%F{cyan}:%F{magenta}%~ %F{white}$ %b%f'
+# PROMPT=$'%F{red}[%F{yellow}%{\e[3m%}%n%F{green}@%F{blue}%m%{\e[0m%}%F{red}]%F{cyan}:%F{magenta}%~ %F{white}$ %f'
 
 # Prompt
-# eval "$(starship init zsh)"
+eval "$(starship init zsh)"
 
 # Shell integrations
 eval "$(fzf --zsh)"
