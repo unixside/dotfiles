@@ -64,7 +64,7 @@ input {
     // focus-follows-mouse max-scroll-amount="0%"
 }
 
-output "DP-1" {
+output "HDMI-A-1" {
     // Uncomment this line to disable this output.
     // off
     
@@ -75,7 +75,8 @@ output "DP-1" {
 
     layout {
         gaps 15
-        center-focused-column "always"
+        center-focused-column "never"
+        always-center-single-column
         default-column-width { proportion 0.6667; }
 
         focus-ring {
@@ -100,14 +101,14 @@ output "DP-1" {
     }
 }
 
-output "HDMI-A-1" {
+output "DP-1" {
     mode "1920x1080@60.000"
     scale 1
-    position x=0 y=1440
+    position x=1440 y=0
 
     layout {
         gaps 15
-        center-focused-column "always"
+        center-focused-column "never"
         always-center-single-column
         default-column-width { proportion 0.6667; }
 
@@ -138,7 +139,6 @@ output "HDMI-A-1" {
 
 spawn-sh-at-startup "dbus-update-activation-environment --all"
 spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-
 spawn-sh-at-startup "wl-paste --watch cliphist store"
 
 hotkey-overlay {
@@ -156,7 +156,7 @@ prefer-no-csd
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
-screenshot-path "~/Imágenes/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 
 // You can also set this to null to disable saving screenshots to disk.
 // screenshot-path null
@@ -170,7 +170,7 @@ animations {
     // off
 
     // Slow down all animations by this factor. Values below 1 speed them up instead.
-    // slowdown 3.0
+    slowdown 1.6
 }
 
 // Window rules let you adjust behavior for individual windows.
@@ -203,7 +203,7 @@ window-rule {
 }
 
 layer-rule {
-    match namespace="rofi"
+    match namespace=r#"launcher"#
     background-effect {
         blur true
         xray false
@@ -215,7 +215,11 @@ layer-rule {
         on
     }
 
-    geometry-corner-radius 20
+    geometry-corner-radius 15
+}
+
+layer-rule {
+    match namespace="^notifications$"    
 }
 
 // Open the Firefox picture-in-picture player as floating by default.
@@ -316,7 +320,7 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: Wezterm" { spawn "wezterm"; }
-    Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn-sh "rofi -show drun -show-icons"; }
+    Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn-sh "fuzzel"; }
     Mod+E hotkey-overlay-title="Run my prefer text editor"  { spawn-sh "emacs"; }
         // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     Mod+Shift+B hotkey-overlay-title="Reload Waybar Configuration" { spawn-sh "killall -SIGUSR2 waybar"; }
@@ -334,9 +338,9 @@ binds {
     // The allow-when-locked=true property makes them work even when the session is locked.
     // Using spawn-sh allows to pass multiple arguments together with the command.
     // "-l 1.0" limits the volume to 100%.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+ && wp-vol"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%- && wp-vol"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && wp-vol"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
     // Example media keys mapping using playerctl.

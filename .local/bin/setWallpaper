@@ -49,13 +49,15 @@ WALLPAPER="$(getWallpaper $1)"
 
 getLockWallpaer "$WALLPAPER" &
 
-loadWallpaper "$WALLPAPER" "default" &&
-    echo "Load wallpapper: $WALLPAPER to namespace: default"
+loadWallpaper "$WALLPAPER" "default" &
+    echo "Load wallpapper: $WALLPAPER to namespace: default" &
 
 wait
-loadWallpaper "$LOCKWALLPAPER" "overlay" &&
-    echo "Load lock wallpapper: $LOCKWALLPAPER to namespace: overlay"
-    
-notify-send -t 3000 "Change Wallpapers"
+loadWallpaper "$LOCKWALLPAPER" "overlay" &
+    echo "Load lock wallpapper: $LOCKWALLPAPER to namespace: overlay" &
+
+BASENAME=$(basename "$WALLPAPER")
+
+notify-send -t 3000 "Set wallpaper" "<small><i>$BASENAME</i></small>" --icon "$WALLPAPER"
 
 exit 0

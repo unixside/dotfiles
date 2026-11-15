@@ -3,6 +3,23 @@
 
 ;;; Code:
 
+;;; Package manager
+(defvar bootstrap-version)
+(let ((bootstrap-file
+       (expand-file-name
+        "straight/repos/straight.el/bootstrap.el"
+        (or (bound-and-true-p straight-base-dir)
+            user-emacs-directory)))
+      (bootstrap-version 7))
+  (unless (file-exists-p bootstrap-file)
+    (with-current-buffer
+        (url-retrieve-synchronously
+         "https://raw.githubusercontent.com/radian-software/straight.el/develop/install.el"
+         'silent 'inhibit-cookies)
+      (goto-char (point-max))
+      (eval-print-last-sexp)))
+  (load bootstrap-file nil 'nomessage))
+
 ;;; Startup
 
 ;; Disable start-up screen
@@ -117,11 +134,10 @@
 				              (height     . 30)
 				              (left-fringe . 0)
 				              (right-fringe . 0)
-				              (internal-border-width . 3)
+				              (internal-border-width . 24)
 				              (vertical-scroll-bars . nil)
                               (undecorated . t)
-                              (alpha-background . 1.0)
-                              (font . "Terminus (TTF)"))
+                              (alpha-background . 1.0))
 	    initial-frame-alist default-frame-alist
         frame-resize-pixelwise t
         frame-inhibit-implied-resize t)
@@ -148,30 +164,31 @@
 (tab-bar-mode -1)
 
 ;; Line Numbers
-(use-package display-line-numbers
-  :ensure nil
-  :config
-  (setq display-line-numbers-width 3)
-  :hook
-  (prog-mode . display-line-numbers-mode))
+;; (use-package display-line-numbers
+;;   :ensure nil
+;;   :config
+;;   (setq display-line-numbers-width 3)
+;;   :hook
+;;   (prog-mode . display-line-numbers-mode))
 
 ;; Mode line
-;; (use-package nerd-icons
-;;   :vc (:url "https://github.com/emacsmirror/nerd-icons" :rev :newest))
+(use-package nerd-icons
+  :straight t)
 
-;; (use-package lean-modeline
-;;   :load-path (lambda () (expand-file-name "~/Repos/lean-modeline/"))
-;;   :config
-;;   (setq lean-modeline-prefix-function 'lean/nerd-icon-ui-prefix       
-;;         lean-modeline-prefix-padding 5.0
-;;         lean-modeline-text-scale-factor 1.0
-;;         lean-modeline-icon-scale-factor 1.5)
-;;   (lean-modeline-mode t)
-;;   (lean/thin-mode-line))
+(use-package lean-modeline
+  :load-path (lambda () (expand-file-name "~/Repos/lean-modeline/"))
+  :config
+  (setq lean-modeline-prefix-function 'lean/nano-ui-prefix
+        lean-modeline-prefix-padding 2.0
+        lean-modeline-text-scale-factor 1.0
+        lean-modeline-icon-scale-factor 1.5)
+  (lean-modeline-mode t)
+  (lean/thin-mode-line)
+  (add-hook 'owr-faces-functions-hook 'lean/thin-mode-line))
 
-(defun lean-background-transparency (&optional confirm)
+(defun lean-background-transparency ()
   "Enable transparency when is terminal mode or CONFIRM is t."
-  (when (or confirm (not (display-graphic-p)))
+  (unless (display-graphic-p)
     (set-face-background 'default "unsepecific-bg")
     (set-face-background 'line-number "unsepecific-bg")
     (set-face-background 'fringe "unsepecific-bg")))
@@ -195,9 +212,11 @@
 (use-package lean-themes
   :load-path (lambda () (expand-file-name "~/Repos/lean-themes/"))
   :config
-  (setq lean-themes-to-toggle '(tokyonight-night rose-pine))
-  (load-theme 'tokyonight-night :no-confirm)
+  (setq lean-themes-to-toggle '(rose-pine-dawn rose-pine))
+  (load-theme 'rose-pine-dawn :no-confirm)
   (bind-key "C-x t t" #'lean-themes-toggle))
+
+(set-frame-font "Aporetic Sans Mono")
 
 ;; Rewrite faces on the fly
 (use-package owr-faces
@@ -208,11 +227,11 @@
 		  (bold :weight bold)
 		  (line-number :slant italic)
 		  (line-number-current-line :slant italic)
-		  (font-lock-keyword-face  :weight bold :slant italic)
+		  (font-lock-keyword-face  :weight regular :slant italic)
 		  (font-lock-constant-face :slant italic)
-		  (font-lock-function-name-face :weight bold :slant italic)
-		  (font-lock-function-call-face :weight bold :slant italic)
-		  (font-lock-variable-name-face :weight bold)
+		  (font-lock-function-name-face :weight regular :slant italic)
+		  (font-lock-function-call-face :weight regular :slant italic)
+		  (font-lock-variable-name-face :weight regular)
 		  (font-lock-doc-face  :slant italic)
 		  (font-lock-comment-face  :slant italic)
 		  (font-lock-type-face :weight regular)
@@ -259,10 +278,10 @@
 
 ;; Languages
 (use-package kdl-mode
-  :vc (:url "https://github.com/taquangtrung/emacs-kdl-mode" :rev :newest))
+  :straight t)
 
 (use-package markdown-mode
-  :vc (:url "https://github.com/jrblevin/markdown-mode" :rev :newest))
+  :straight t)
 
 ;; Syntax Highlighting with Tree Sitter
 (defvar treesit-modes-list
@@ -377,6 +396,15 @@
 
 ;; Ibuffer
 (bind-key "C-x C-b" #'ibuffer)
+
+;; Multiple cursors
+(use-package multiple-cursors
+  :straight t
+  :bind
+  ("C->" . mc/mark-next-like-this)
+  ("C-<" . mc/mark-previous-like-this)
+  ("C-c C-<" . mc/mark-all-like-this)
+  )
 
 ;; Documentation
 (use-package eldoc

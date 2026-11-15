@@ -3,21 +3,21 @@ layer=overlay
 background-color=#000000bb
 width=300
 height=200
-border-size=2
-border-color=#f1f1f1
-border-radius=20
+border-size=1
+border-color=#ffffff
+border-radius=15
 icons=1
 icon-location=left
 max-icon-size=64
 default-timeout=5000
 ignore-timeout=1
-font=Terminus (TTF) 15
+font=Adwaita Sans 14
 
 [urgency=low]
-border-color=#cccccc
+border-color=#ffffff
 
 [urgency=normal]
-border-color=#d08770
+border-color=#ffffff
 
 [urgency=high]
 border-color=#bf616a

@@ -1,5 +1,5 @@
 typeset -U path
-path=(~/.cargo/bin ~/.local/bin $path)
+path=(~/.bun/bin ~/.cargo/bin ~/.local/bin $path)
 
 typeset -U fpath
 fpath=(~/.zfunc/ $fpath)

@@ -1,0 +1,16 @@
+[Unit]
+Description=Mount Google Drive remote to %h/Drive path via rclone
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+EnvironmentFile=%h/.config/rclone/drive.env
+ExecStartPre=/usr/bin/rclone mkdir %h/Drive
+ExecStart=/usr/bin/rclone --log-systemd mount %i:/ %h/Drive --vfs-cache-mode writes --dir-perms 640
+ExecStop=/usr/bin/fusermount3 -u %h/Drive
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target
