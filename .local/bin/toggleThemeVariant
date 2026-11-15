@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+
+CURRENT=$(gsettings get org.gnome.desktop.interface color-scheme)
+LIGHT=\'prefer-light\'
+DARK=\'prefer-dark\'
+
+NEW=$(case "$CURRENT" in
+          "$DARK")
+              echo $LIGHT
+              ;;
+          "$LIGHT")
+              echo $DARK
+              ;;
+          \'default\')         
+              echo $DARK
+              ;;
+          .*)
+              echo "Invalid value";
+              exit 1
+      esac)
+
+
+exec gsettings set org.gnome.desktop.interface color-scheme $NEW &
+notify-send -t 1000\
+            -h string:x-canonical-private-synchronous:toggleTheme\
+            "Toggle color scheme" "<small>to ${NEW}</small>"
