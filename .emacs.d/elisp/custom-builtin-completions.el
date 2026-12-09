@@ -52,6 +52,8 @@
         '((file . ((styles partial-completion)))))
 
   (setq tab-always-indent 'complete)
+
+  (global-completion-preview-mode t)
   
   (define-key minibuffer-local-completion-map (kbd "SPC") 'self-insert-command)
 
@@ -59,5 +61,6 @@
                                            (setq-local header-line-format nil)
                                            (setq-local mode-line-format nil)
                                            )))
+
 (provide 'custom-builtin-completions)
 ;;; custom-builtin-completions.el ends here

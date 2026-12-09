@@ -5,10 +5,10 @@ local wezterm = require('wezterm')
 local config = wezterm.config_builder()
 
 -- local dark = 'Ibm3270 (Gogh)'
--- local dark = 'Modus-Vivendi'
-local dark = 'tokyonight_night'
--- local light = 'Rosé Pine Dawn (base16)'
-local light = 'rose-pine-dawn'
+local dark = 'Modus-Vivendi'
+-- local dark = 'tokyonight_night'
+-- local light = 'rose-pine-dawn'
+local light = 'Modus-Operandi'
 
 function get_appearance()
     if wezterm.gui then
@@ -37,14 +37,17 @@ end
 config.term = "wezterm"
 config.font = wezterm.font_with_fallback {
     { family = "Terminus (TTF)", weight = 'Medium' },
-    { family = "JetBrains Mono", weight = 'Medium' },
-    { family = "Roboto Mono" , weight = 'Medium' },
-    { family = "Aporetic Sans Mono" },
+    { family = "JetBrains Mono NL", weight = 'Light' },
+    { family = "Source Code Pro", weight = 'Regular' },
+    { family = "Aporetic Sans Mono", weight = 'Regular' },
+    { family = "Iosevka NF", weight = 'Regular' },
+    -- { family = "Ibm Plex Mono", weight = 'Regular' },
+    -- { family = "Roboto Mono" , weight = 'Medium' },    
     "Symbols Nerd Font",
     "Noto Color Emoji",
 }
 
-config.font_size = 17.0
+config.font_size = 14.0
 config.line_height = 1.0
 config.enable_wayland = true
 config.front_end = "WebGpu"
@@ -60,7 +63,7 @@ config.cursor_blink_rate = 500
 config.adjust_window_size_when_changing_font_size = false
 config.window_decorations = " NONE "
 
-local padding = 10
+local padding = 5
 
 config.window_padding = {
 	left = padding,

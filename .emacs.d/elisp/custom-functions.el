@@ -41,7 +41,9 @@
   (move-line (if (null n) 1 n)))
 
 (bind-key "M-<up>" #'move-line-up)
+(bind-key "M-[ 1 ; 3 a" #'move-line-up)
 (bind-key "M-<down>" #'move-line-down)
+(bind-key "M-[ 1 ; 3 b" #'move-line-down)
 
 (defun lean/copy-line ()
   "Copies the current line without moving the column cursor."
@@ -54,7 +56,7 @@
     (insert (format "\n%s" line))
     (goto-char new-pos)))
 
-(bind-key "C-x ." #'lean/copy-line)
+(bind-key "C-c ." #'lean/copy-line)
 
 (defun lean/open-file-current-window ()
   "Open org file link in current window."

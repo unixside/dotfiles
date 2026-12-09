@@ -10,18 +10,18 @@
 
 ;; Theme
 (require-theme 'modus-themes)
-;; (setq modus-vivendi-palette-overrides modus-themes-preset-overrides-faint
-;;       modus-operandi-palette-overrides modus-themes-preset-overrides-intense)
+(setq modus-vivendi-palette-overrides modus-themes-preset-overrides-faint
+      modus-operandi-palette-overrides modus-themes-preset-overrides-intense)
 
 
-(use-package lean-themes
-  :load-path (lambda ()  (expand-file-name "~/Repos/lean-themes/")))
+;; (use-package lean-themes
+;;   :load-path (lambda ()  (expand-file-name "~/Repos/lean-themes/")))
 
 (use-package gnome-dark-style
   :straight t
   :custom
-  (gnome-light-theme 'rose-pine-dawn)
-  (gnome-dark-theme 'tokyonight-night)
+  (gnome-light-theme 'modus-operandi)
+  (gnome-dark-theme 'modus-vivendi)
   :config
   (setopt gnome-dark-style-sync t))
 

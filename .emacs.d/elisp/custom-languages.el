@@ -7,6 +7,12 @@
 (use-package markdown-mode
   :straight t)
 
+(use-package rust-mode
+  :straight t
+  :bind
+  ("C-c C-c" . rust-compile)
+  ("C-c C-r" . rust-run))
+
 (use-package systemd
   :straight t
   :config

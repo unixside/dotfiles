@@ -25,8 +25,11 @@
 (push '(menu-bar-lines . 0) default-frame-alist)
 (push '(vertical-scroll-bars . nil) default-frame-alist)
 
-;; Forzar parámetros seguros para Wayland/PGTK
-(setq pgtk-use-im-context nil) ; Deshabilita bugs con métodos de entrada si fallan en Niri
+;; Wayland/PGTK
+(when (and (display-graphic-p)
+           (boundp 'pgtk-wait-for-event-timeout))
+  (setq pgtk-wait-for-event-timeout 0.001
+        pgtk-use-im-context nil))
 
 (provide 'early-init)
 ;;; early-init.el ends here

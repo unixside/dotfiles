@@ -1,0 +1,9 @@
+[Unit]
+Description=Highly customizable Wayland bar for Sway and wlroots-based compositors.
+After=niri.service
+
+[Service]
+ExecStart=/usr/bin/waybar
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,7 @@
+{
+    "diagnostics.globals": [
+        "transparency_when_dark",
+        "scheme_for_appearance",
+        "get_appearance"
+    ]
+}

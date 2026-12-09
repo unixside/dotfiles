@@ -28,7 +28,8 @@
         '(("es_AR" "/usr/share/hunspell/es_AR.aff")))
 
   ;; Set default dictionary with specific name
-  (setq ispell-dictionary "es_AR"))
+  (setq ispell-dictionary "es_AR"
+        ispell-alternate-dictionary "/usr/share/hunspell/es_AR.dic"))
 
 (provide 'custom-encoding)
 ;;; custom-encoding.el ends here

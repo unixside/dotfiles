@@ -31,14 +31,15 @@
 (require 'custom-history)
 (require 'custom-languages)
 (require 'custom-programming)
-(require 'custom-completions)
+(require 'custom-builtin-completions)
 (require 'custom-utilities)
 (require 'custom-functions)
 (require 'custom-text-modes)
 
 (if (display-graphic-p)
     (require 'custom-ui)
-  (require 'custom-nw))
+  (require 'custom-nw)
+  (require 'custom-nw-bindings))
 
 (provide 'init)
 ;;; init.el ends here

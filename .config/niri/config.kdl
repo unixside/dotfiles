@@ -92,11 +92,11 @@ output "HDMI-A-1" {
 
         shadow {
             on
-            softness 50
-            spread 5
+            softness 30
+            spread 10
             offset x=0 y=5
             // draw-behind-window true
-            color "#000000dd"
+            color "#000000ee"
         }
     }
 }
@@ -104,11 +104,11 @@ output "HDMI-A-1" {
 output "DP-1" {
     mode "1920x1080@60.000"
     scale 1
-    position x=2560 y=0
-    //t ransform "270"
+    position x=0 y=1440
+    transform "180"
 
     layout {
-        gaps 12
+        gaps 5
         center-focused-column "never"
         always-center-single-column
         default-column-width { proportion 1.0; }
@@ -141,7 +141,6 @@ output "DP-1" {
 spawn-sh-at-startup "dbus-update-activation-environment --all"
 spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
 spawn-sh-at-startup "wl-paste --watch cliphist store"
-// spawn-at-startup "waybar"
 
 hotkey-overlay {
     // Uncomment this line to disable the "Important Hotkeys" pop-up at startup.
@@ -184,8 +183,8 @@ animations {
 
 blur {
     // off
-    passes 2
-    offset 3
+    passes 4
+    offset 0
     noise 0.02
     saturation 1
 }
@@ -219,6 +218,8 @@ layer-rule {
 
     geometry-corner-radius 15
 }
+
+
 
 // Open the Firefox picture-in-picture player as floating by default.
 window-rule {
@@ -284,10 +285,10 @@ layer-rule {
     shadow {
         on
         // Softness controls the shadow blur radius.
-        softness 5
+        softness 15
 
         // Spread expands the shadow.
-        spread 3
+        spread 10
 
         // Offset moves the shadow relative to the window.
         offset x=0 y=0
@@ -296,7 +297,7 @@ layer-rule {
         color "#05050595"
     }
 
-    geometry-corner-radius 12
+    geometry-corner-radius 0
     
     popups {
         geometry-corner-radius 15
@@ -322,11 +323,11 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: Wezterm" { spawn "wezterm"; }
     Mod+D hotkey-overlay-title="Run an Application: rofi" { spawn-sh "fuzzel"; }
     Mod+E hotkey-overlay-title="Run my prefer text editor"  { spawn-sh "emacs"; }
-        // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Mod+Shift+B hotkey-overlay-title="Reload Waybar Configuration" { spawn-sh "killall -SIGUSR2 waybar"; }
+    // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Shift+B hotkey-overlay-title="Reload Waybar Configuration" { spawn-sh "systemctl --user restart waybar"; }
 
     Mod+Shift+W { spawn-sh "sxiv -t $(xdg-user-dir PICTURES)/Wallpapers/*" ;}
-    Mod+Shift+V { spawn-sh "cliphist list | rofi -dmenu | cliphist decode | wl-copy" ;}
+    Mod+Shift+V { spawn-sh "cliphist list | fuzzel --prompt 'search: ' --dmenu | cliphist decode | wl-copy" ;}
     Mod+Shift+T { spawn-sh "/home/lean/.local/bin/toggleThemeVariant"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.

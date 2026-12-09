@@ -1,0 +1,68 @@
+// -*- mode: jsonc -*-
+{
+    "layer": "top center", // Waybar at top layer
+    // "position": "bottom", // Waybar position (top|bottom|left|right)
+    "height": 42, // Waybar height (to be removed for auto height)
+    // "width": 1920, // Waybar width
+    "spacing": 4, // Gaps between modules (4px)
+    // Choose the order of the modules
+    "output" : "HDMI-A-1",
+    "modules-left": [
+    "custom/arch",
+    "niri/workspaces",
+    "custom/separator",
+    "niri/window",
+    ],
+    "modules-center": [
+    "clock",
+    ],
+    "modules-right": [        
+    "memory",
+    "custom/separator",
+    "cpu",
+    "tray",
+    "custom/separator",
+    ],
+    // Modules configuration
+    "niri/workspaces": {
+	"format": "{icon}",
+	"format-icons": {
+		// Icons by state
+		"active": " ",
+		"default": " "
+	}
+    },
+    "niri/window": {
+	"format": "{app_id}",
+    "max-length": 50,
+    "icon": true,
+    "icon-size": 20,
+    },
+    "tray": {
+        "icon-size": 20,
+        "spacing": 10,
+    },
+    "clock": {
+        "timezone": "America/Argentina/Buenos_Aires",
+        // "locale": "es_AR.UTF-8",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "format": "{:L%A %d, %H:%M}",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "CPU: {usage}%  ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "RAM: {}%"
+    },
+    "custom/arch": {
+      "format": "󰣇",
+      "on-click": "fuzzel",
+      "tooltip": false,
+    },
+    "custom/separator" : {
+     "format": "  ",
+     "tooltip": false,
+    },
+}
