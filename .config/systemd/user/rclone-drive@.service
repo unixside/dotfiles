@@ -6,7 +6,7 @@ After=graphical-session.target
 Type=simple
 ExecStartPre=/usr/bin/mkdir -p %h/Drive
 ExecStartPre=/usr/bin/rclone bisync %i:/ %h/Drive --resync
-ExecStart=/usr/bin/watchexec -w %h/Drive /usr/bin/rclone bisync %i:/ %h/Drive
+ExecStart=/usr/bin/watchexec -w %h/Drive /usr/bin/rclone sync %h/Drive %i:/
 Restart=on-failure
 RestartSec=10s
 

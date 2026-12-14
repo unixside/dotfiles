@@ -36,13 +36,13 @@ end
 
 config.term = "wezterm"
 config.font = wezterm.font_with_fallback {
-    { family = "Terminus (TTF)", weight = 'Medium' },
-    { family = "JetBrains Mono NL", weight = 'Light' },
-    { family = "Source Code Pro", weight = 'Regular' },
-    { family = "Aporetic Sans Mono", weight = 'Regular' },
     { family = "Iosevka NF", weight = 'Regular' },
+    { family = "Source Code Pro", weight = 'Regular' },
+    { family = "Roboto Mono" , weight = 'Regular' },
+    { family = "Aporetic Sans Mono", weight = 'Regular' },
+    { family = "JetBrains Mono NL", weight = 'Light' },
+    { family = "Terminus (TTF)", weight = 'Medium' },
     -- { family = "Ibm Plex Mono", weight = 'Regular' },
-    -- { family = "Roboto Mono" , weight = 'Medium' },    
     "Symbols Nerd Font",
     "Noto Color Emoji",
 }

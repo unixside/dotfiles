@@ -1,22 +1,24 @@
 ;; -*- lexical-binding: t; -*-
 
+;; (require 'custom-builtin-completions)
+
 ;;; Completions
-(use-package corfu
-  :straight t
-  :init
-  (global-corfu-mode t)
-  (corfu-popupinfo-mode t)
-  :config
-  (setq corfu-auto t
-	    corfu-auto-prefix 2
-	    corfu-auto-delay 0.2
-	    corfu-separator ?\s
-	    corfu-quit-at-boundary nil
-	    corfu-quit-no-match t
-	    corfu-preview-current nil
-	    corfu-on-exact-match nil
-	    corfu-scroll-margin 5
-	    corfu-popupinfo-delay 1.0))
+;; (use-package corfu
+;;   :straight t
+;;   :init
+;;   (global-corfu-mode t)
+;;   (corfu-popupinfo-mode t)
+;;   :config
+;;   (setq corfu-auto t
+;; 	    corfu-auto-prefix 2
+;; 	    corfu-auto-delay 0.2
+;; 	    corfu-separator ?\s
+;; 	    corfu-quit-at-boundary nil
+;; 	    corfu-quit-no-match t
+;; 	    corfu-preview-current nil
+;; 	    corfu-on-exact-match nil
+;; 	    corfu-scroll-margin 5
+;; 	    corfu-popupinfo-delay 1.0))
 
 (use-package cape
   :straight t
@@ -45,6 +47,16 @@
 	vertico-count 10
 	vertico-count-format nil)
   (vertico-mode))
+
+;; (use-package vertico-posframe
+;;   :straight t
+;;   :init
+;;   (vertico-posframe-mode 1))
+
+;; (use-package vertico-posframe-preview
+;;   :straight (:type git :host github :repo "kn66/vertico-posframe-preview")
+;;   :init
+;;   (vertico-posframe-preview-mode 1))
 
 (use-package consult
   :straight t

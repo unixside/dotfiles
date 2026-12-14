@@ -1,0 +1,11 @@
+[Unit]
+Description=Manage wl-clipboard history with cliphist
+After=niri.service
+
+[Service]
+ExecStart=wl-paste --watch cliphist store
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=graphical-session.target

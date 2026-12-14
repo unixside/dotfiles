@@ -30,5 +30,8 @@
   :config
   (global-eldoc-mode t))
 
+(use-package  posframe
+  :straight t)
+
 (provide 'custom-utilities)
 ;;; custom-utilities.el ends here

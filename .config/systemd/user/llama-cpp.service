@@ -1,0 +1,20 @@
+[Unit]
+Description=run llama.cpp as a service
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/llama-server \
+-hf Qwen/Qwen2.5-Coder-7B-Instruct-GGUF:Q4_K_M \
+-ngl 99 \
+-t 6 \
+-c 8192 \
+--alias qwen-coder \
+--host 127.0.0.1 \
+--port 8080
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -13,7 +13,6 @@
 (setq modus-vivendi-palette-overrides modus-themes-preset-overrides-faint
       modus-operandi-palette-overrides modus-themes-preset-overrides-intense)
 
-
 ;; (use-package lean-themes
 ;;   :load-path (lambda ()  (expand-file-name "~/Repos/lean-themes/")))
 
@@ -59,5 +58,5 @@
   (add-hook 'owr-faces-functions-hook 'lean-background-transparency)
   (owr-faces-mode t))
 
-(provide 'custom-nw)
+(provide 'custom-nw-ui)
 ;;; custom-nw.el ends here

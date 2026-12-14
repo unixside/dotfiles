@@ -57,7 +57,7 @@
   :straight t
   :custom
   (gnome-light-theme 'modus-operandi)
-  (gnome-dark-theme 'modus-vivendi)
+  (gnome-dark-theme 'modus-vivendi-tritanopia)
   :config
   (setopt gnome-dark-style-sync t))
 
@@ -123,5 +123,5 @@
   (add-hook 'owr-faces-functions-hook 'lean-background-transparency)
   (owr-faces-mode t))
 
-(provide 'custom-ui)
-;;; custom-ui.el ends here
+(provide 'custom-pgtk-ui)
+;;; custom-pgtk-ui.el ends here
